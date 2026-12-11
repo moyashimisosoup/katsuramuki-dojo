@@ -15,6 +15,7 @@ on:
       - 'experiments/pose-lab.js'
       - 'experiments/pose-lab-start.js'
       - 'experiments/physics-lab*'
+      - 'experiments/jolt-lab*'
       - 'tools/package-physics-lab.sh'
   workflow_dispatch:
 
@@ -47,6 +48,7 @@ jobs:
           node --check experiments/pose-lab.js
           node --check experiments/pose-lab-start.js
           node --check experiments/physics-lab.js
+          node --check experiments/jolt-lab.js
           node --check src/physics/lab-model.js
       - name: Create minimal, non-sensitive static artifact
         run: |
@@ -98,7 +100,7 @@ jobs:
           test -n "$PAGE_URL"
           SITE="${PAGE_URL%/}"
           for i in $(seq 1 12); do
-            if curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/index.html" -o /tmp/pages-index.html && grep -q 'src/main.js' /tmp/pages-index.html && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/view3d/scene.js" -o /tmp/pages-scene.js && grep -q 'createThreeView' /tmp/pages-scene.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/view/schematic-layout.js" -o /tmp/pages-schematic.js && grep -q 'buildCuttingSchematic' /tmp/pages-schematic.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/experiments/pose-lab.html" -o /tmp/pages-pose-lab.html && grep -q 'pose-lab-start.js' /tmp/pages-pose-lab.html && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/experiments/pose-lab-start.js" -o /tmp/pages-pose-lab-start.js && grep -q 'pose-lab.js' /tmp/pages-pose-lab-start.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/experiments/pose-lab.js" -o /tmp/pages-pose-lab.js && grep -q 'createPoseLabModel' /tmp/pages-pose-lab.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/rig/knife-pose.js" -o /tmp/pages-knife-pose.js && grep -q 'buildKnifeContactPose' /tmp/pages-knife-pose.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/rig/pose-lab-model.js" -o /tmp/pages-pose-lab-model.js && grep -q 'createPoseLabModel' /tmp/pages-pose-lab-model.js && curl -fsSL --max-time 20 "$SITE/experiments/physics-lab.html" -o /tmp/pages-physics-lab.html && grep -q 'physics-lab.js' /tmp/pages-physics-lab.html && curl -fsSL --max-time 20 "$SITE/experiments/physics-lab.js" -o /tmp/pages-physics-lab.js && grep -q 'setupProbe' /tmp/pages-physics-lab.js && curl -fsSL --max-time 30 "$SITE/experiments/vendor/rapier.es.js" -o /tmp/pages-rapier.js && test -s /tmp/pages-rapier.js; then
+            if curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/index.html" -o /tmp/pages-index.html && grep -q 'src/main.js' /tmp/pages-index.html && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/view3d/scene.js" -o /tmp/pages-scene.js && grep -q 'createThreeView' /tmp/pages-scene.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/view/schematic-layout.js" -o /tmp/pages-schematic.js && grep -q 'buildCuttingSchematic' /tmp/pages-schematic.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/experiments/pose-lab.html" -o /tmp/pages-pose-lab.html && grep -q 'pose-lab-start.js' /tmp/pages-pose-lab.html && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/experiments/pose-lab-start.js" -o /tmp/pages-pose-lab-start.js && grep -q 'pose-lab.js' /tmp/pages-pose-lab-start.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/experiments/pose-lab.js" -o /tmp/pages-pose-lab.js && grep -q 'createPoseLabModel' /tmp/pages-pose-lab.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/rig/knife-pose.js" -o /tmp/pages-knife-pose.js && grep -q 'buildKnifeContactPose' /tmp/pages-knife-pose.js && curl -fsSL --connect-timeout 10 --max-time 20 "$SITE/src/rig/pose-lab-model.js" -o /tmp/pages-pose-lab-model.js && grep -q 'createPoseLabModel' /tmp/pages-pose-lab-model.js && curl -fsSL --max-time 20 "$SITE/experiments/physics-lab.html" -o /tmp/pages-physics-lab.html && grep -q 'physics-lab.js' /tmp/pages-physics-lab.html && curl -fsSL --max-time 20 "$SITE/experiments/physics-lab.js" -o /tmp/pages-physics-lab.js && grep -q 'setupProbe' /tmp/pages-physics-lab.js && curl -fsSL --max-time 30 "$SITE/experiments/vendor/rapier.es.js" -o /tmp/pages-rapier.js && test -s /tmp/pages-rapier.js && curl -fsSL --max-time 20 "$SITE/experiments/jolt-lab.html" -o /tmp/pages-jolt-lab.html && grep -q 'jolt-lab.js' /tmp/pages-jolt-lab.html && curl -fsSL --max-time 30 "$SITE/experiments/vendor/jolt-physics.wasm-compat.js" -o /tmp/pages-jolt.js && test -s /tmp/pages-jolt.js; then
               echo "Static site, 3D game and pose lab are reachable: $SITE/ and $SITE/experiments/pose-lab.html"
               exit 0
             fi
