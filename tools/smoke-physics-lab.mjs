@@ -10,6 +10,7 @@ try{
  await page.click('#run');
  await page.waitForFunction(()=>Number(document.body.dataset.rows)>=2,{},{timeout:30000});
  await page.click('#run');
+ await page.waitForTimeout(350); // allow the throttled status to catch up after pause
  const frozen=await page.locator('body').getAttribute('data-rows');
  await page.waitForTimeout(350);assert.equal(await page.locator('body').getAttribute('data-rows'),frozen);
  await page.selectOption('#mode','xpbd');await page.click('#step');
