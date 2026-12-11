@@ -29,4 +29,5 @@ jobs:
       - name: Browser comparison
         run: |
           python3 -m http.server 8765 --directory _lab >/tmp/lab-server.log 2>&1 &
+          for i in $(seq 1 10); do curl -fsS http://127.0.0.1:8765/experiments/physics-lab.html >/dev/null && break; sleep 1; done
           node tools/smoke-physics-lab.mjs
