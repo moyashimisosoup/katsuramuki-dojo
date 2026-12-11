@@ -25,6 +25,8 @@ try{
  await page.setViewportSize({width:390,height:844});await page.selectOption('#experiment','cut');await page.click('#run');
  await page.waitForFunction(()=>Number(document.body.dataset.rows)>=1,{},{timeout:15000});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile layout overflow');
+ await page.click('#camera');await page.click('#camera');
+ await page.waitForFunction(()=>document.body.dataset.handFrame==='true',{},{timeout:10000});
  await page.goto('http://127.0.0.1:8765/experiments/jolt-lab.html');
  await page.waitForFunction(()=>document.body.dataset.jolt==='ready',{},{timeout:30000});
  await page.click('#run');
