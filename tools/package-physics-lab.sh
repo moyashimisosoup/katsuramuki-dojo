@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 dest="${1:-_site}"
-npm install --no-save --package-lock=false --ignore-scripts three@0.180.0 @dimforge/rapier3d-compat@0.12.0 playwright@1.51.1 jolt-physics@1.1.2
+npm install --no-save --package-lock=false --ignore-scripts three@0.180.0 @dimforge/rapier3d-compat@0.12.0 playwright@1.56.1 jolt-physics@1.1.2
 mkdir -p "$dest/experiments/vendor" "$dest/src/physics" "$dest/src/view3d"
 cp experiments/physics-lab.html experiments/physics-lab.js experiments/jolt-lab.html experiments/jolt-lab.js "$dest/experiments/"
 cp src/physics/lab-model.js src/physics/surface.js src/physics/stroke-cycle.js "$dest/src/physics/"

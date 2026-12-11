@@ -8,3 +8,9 @@
 - Three.js 0.180.0、Rapier、Jolt 1.1.2をCIで固定バージョンのnpmパッケージから静的配信用に取得。Three.js MIT、Rapier Apache-2.0、Jolt MIT。ライセンス通知を配信に同梱。ブラウザは同一オリジンからロード。
 - 受入: Nodeで体積保存・帯根元・位相・IK長さ、ChromiumソフトウェアWebGLで起動、帯生成、Rapier初期化と衝突あり/なし、狭幅レイアウト、Jolt/PBD固定長帯の重力変形を検証。iPhone Safari実機、実写との一致、材料定数・切削抵抗・破断は未検証。
 - 参照: https://rapier.rs/ ; https://github.com/dimforge/rapier.js ; https://github.com/InteractiveComputerGraphics/PositionBasedDynamics ; https://github.com/jrouwe/JoltPhysics.js
+
+## v0.3 接触・動作の共通化
+- 同じ座標から切れ刃、刃面、柄、帯根元、仮の左右手を導出。軸方向の仮ストロークで刃が動いても大根の全幅を覆う。右手は柄に追従、左手は大根半径に追従。三節の指（解析二関節＋末節）と独立した親指。未到達ターゲット数を表示。手指の皮膚衝突や力学は未実装。
+- PBDに加え距離拘束のXPBD（反復中のラグランジュ乗数、compliance/dt²）を比較。曲げは二点間距離近似で、材料の測定値や厳密な板曲げではない。
+- 速度・仮切削厚・1コマ送り・停止時の帯凍結、持ち手目線を既定にした3視点、帯根元誤差・拘束長誤差・指未到達数の表示。静的曲線の拘束誤差は幾何比較値。
+- 実写参照ボードの左右の役割・画角・接触線という比較項目を設計に利用したが、写真原画の再観察や数値計測は行っていない。R0本体、姿勢ラボ、Jolt固定長比較の変更なし。実技認定・実機検収は別途。
