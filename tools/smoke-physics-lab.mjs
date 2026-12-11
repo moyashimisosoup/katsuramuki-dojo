@@ -20,5 +20,12 @@ try{
  await page.setViewportSize({width:390,height:844});await page.selectOption('#experiment','cut');await page.click('#run');
  await page.waitForFunction(()=>Number(document.body.dataset.rows)>=1,{},{timeout:15000});
  assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'mobile layout overflow');
+ await page.goto('http://127.0.0.1:8765/experiments/jolt-lab.html');
+ await page.waitForFunction(()=>document.body.dataset.jolt==='ready',{},{timeout:30000});
+ await page.click('#run');
+ await page.waitForFunction(()=>Number(document.body.dataset.tip)<-.2,{},{timeout:20000});
+ await page.selectOption('#engine','pbd');await page.click('#run');
+ await page.waitForFunction(()=>Number(document.body.dataset.tip)<-.2,{},{timeout:20000});
+ console.log('Jolt soft body and PBD fixed strip gravity passed');
  console.log('Chromium WebGL smoke: R0 ribbon, Rapier collision, no collision comparison, mobile viewport passed');
 }finally{await browser.close()}
