@@ -11,7 +11,8 @@ try{
  await page.waitForFunction(()=>Number(document.body.dataset.rows)>=2,{},{timeout:30000});
  await page.click('#run');await page.selectOption('#mode','static');await page.click('#camera');
  await page.selectOption('#experiment','probe');await page.click('#run');
- await page.waitForTimeout(4200);
+ await page.waitForFunction(()=>Number(document.body.dataset.probe)<1.45,{},{timeout:30000});
+ await page.waitForTimeout(1600);
  const contact=Number(await page.locator('body').getAttribute('data-probe'));
  assert.ok(contact>1.15&&contact<1.5,'Rapier blade must stop at cylinder: '+contact);
  await page.selectOption('#contact','none');await page.click('#run');
