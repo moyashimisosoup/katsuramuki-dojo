@@ -1,0 +1,32 @@
+name: Physics lab browser comparison
+on:
+  pull_request:
+    paths:
+      - 'experiments/physics-lab*'
+      - 'src/physics/**'
+      - 'tools/*physics-lab*'
+      - 'tests/physics-lab.test.js'
+      - '.github/workflows/physics-lab.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'experiments/physics-lab*'
+      - 'src/physics/**'
+      - 'tools/*physics-lab*'
+      - 'tests/physics-lab.test.js'
+      - '.github/workflows/physics-lab.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm test
+      - run: bash tools/package-physics-lab.sh _lab
+      - run: npx playwright install --with-deps chromium
+      - name: Browser comparison
+        run: |
+          python3 -m http.server 8765 --directory _lab >/tmp/lab-server.log 2>&1 &
+          node tools/smoke-physics-lab.mjs
