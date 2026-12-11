@@ -116,3 +116,32 @@ export function labDiagnostics(s,mode='pbd'){
  const hands=labHands(s,k),unreachable=hands.flatMap(h=>h.digits).filter(d=>!d.reachable).length;
  return {rootError,maxStretch,maxPenetration,unreachable,edgeCoverage:k.edgeStart[0]<=-WIDTH/2&&k.edgeEnd[0]>=WIDTH/2};
 }
+
+ // Experimental contact metrics. Sample bone centerlines, not skin meshes.
+export function handContactAudit(s,hands=labHands(s)){
+ let penetration=0,limitViolations=0;
+ for(const h of hands)for(const d of h.digits){
+  for(let j=0;j<3;j++)for(let n=0;n<=8;n++){
+   const p=add(d.points[j],mul(sub(d.points[j+1],d.points[j]),n/8));
+   if(Math.abs(p[0])<=WIDTH/2)penetration=Math.max(penetration,s.radius+.07-Math.hypot(p[1],p[2]));
+  }
+  for(let j=1;j<3;j++){const a=unit(sub(d.points[j],d.points[j-1])),b=unit(sub(d.points[j+1],d.points[j]));const angle=Math.acos(Math.max(-1,Math.min(1,dot(a,b))));if(angle>Math.PI*.75)limitViolations++}
+ }
+ return {penetration,limitViolations};
+}
+export function projectCapsule(p,a,b,r){
+ const ab=sub(b,a),t=Math.max(0,Math.min(1,dot(sub(p,a),ab)/(dot(ab,ab)||1)));
+ const center=add(a,mul(ab,t)),v=sub(p,center),len=norm(v);
+ if(len>=r)return p;
+ return add(center,mul(len>1e-9?unit(v):[0,0,1],r));
+}
+export function ribbonHandContact(s,hands=labHands(s)){
+ if(!s.rows)return;
+ const capsules=hands.flatMap(h=>h.digits.flatMap(d=>d.points.slice(0,3).map((a,j)=>[a,d.points[j+1],.11])));
+ for(let i=COLS+1;i<s.p.length;i++){
+  let p=s.p[i];
+  for(const [a,b,r] of capsules)p=projectCapsule(p,a,b,r);
+  const rr=Math.hypot(p[1],p[2]);if(Math.abs(p[0])<=WIDTH/2&&rr<s.radius+.015)p=rr>1e-9?[p[0],p[1]*(s.radius+.015)/rr,p[2]*(s.radius+.015)/rr]:[p[0],0,s.radius+.015];
+  s.p[i]=p;
+ }
+}
