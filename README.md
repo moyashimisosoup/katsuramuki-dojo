@@ -35,6 +35,8 @@
 | [data/real_katsuramuki_photo_references_30.json](data/real_katsuramuki_photo_references_30.json) | 30点の機械可読な参照データ（画像自体の転載は禁止複製なし） |
 | [src/rig/knife-pose.js](src/rig/knife-pose.js) | 切れ刃・包丁面・柄の独立座標とGLB用アンカー（画面への接続は後続） |
 | [src/rig/pose-evidence.js](src/rig/pose-evidence.js) | 実写の3回レビュー・別視点校正・ランドマーク記録の証拠ゲート（自動3D採用は禁止） |
+| [experiments/physics-lab.html](experiments/physics-lab.html) | [物理比較ラボ（公開予定／配信CIを確認）](https://moyashimisosoup.github.io/katsuramuki-dojo/experiments/physics-lab.html)：R0＋PBD・仮の指IK・Rapier剛体比較。実技未校正 |
+| [docs/PHYSICS_LAB_EXPERIMENT_20261211.md](docs/PHYSICS_LAB_EXPERIMENT_20261211.md) | 物理比較ラボの範囲と検証条件 |
 | [experiments/pose-lab.html](experiments/pose-lab.html) | 独立の実験ページ。**一つの未校正3D姿勢**を正面斜め・側面・軸方向で表示（本体ゲームへ未接続） |
 | [docs/POSE_LAB_HAND_ORIENTATION_20261023.md](docs/POSE_LAB_HAND_ORIENTATION_20261023.md) | 右利きの左手＝大根・右手＝包丁を3視点に文字表示、画面左右との混同を防止 |
 | [docs/POSE_LAB_OPERATOR_HAND_ORDER_FIX_20261023.md](docs/POSE_LAB_OPERATOR_HAND_ORDER_FIX_20261023.md) | 料理人側の2ビューで実際の手の表示位置を修正。単なるカメラX反転ではないことを実投影で検証 |
