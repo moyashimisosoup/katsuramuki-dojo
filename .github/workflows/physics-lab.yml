@@ -21,11 +21,11 @@ jobs:
   browser:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    container: mcr.microsoft.com/playwright:v1.51.1-noble
     steps:
       - uses: actions/checkout@v4
       - run: npm test
       - run: bash tools/package-physics-lab.sh _lab
-      - run: npx playwright install --with-deps chromium
       - name: Browser comparison
         run: |
           python3 -m http.server 8765 --directory _lab >/tmp/lab-server.log 2>&1 &
