@@ -9,7 +9,12 @@ try{
  await page.waitForFunction(()=>document.body.dataset.rapier==='ready',{},{timeout:30000});
  await page.click('#run');
  await page.waitForFunction(()=>Number(document.body.dataset.rows)>=2,{},{timeout:30000});
- await page.click('#run');await page.selectOption('#mode','static');await page.click('#camera');
+ await page.click('#run');
+ const frozen=await page.locator('body').getAttribute('data-rows');
+ await page.waitForTimeout(350);assert.equal(await page.locator('body').getAttribute('data-rows'),frozen);
+ await page.selectOption('#mode','xpbd');await page.click('#step');
+ await page.waitForTimeout(300);assert.equal(await page.locator('body').getAttribute('data-coverage'),'true');assert.ok(Number(await page.locator('body').getAttribute('data-root-error'))<1e-8);
+ await page.selectOption('#mode','static');await page.click('#camera');
  await page.selectOption('#experiment','probe');await page.click('#run');
  await page.waitForFunction(()=>Number(document.body.dataset.probe)<1.45,{},{timeout:30000});
  await page.waitForTimeout(1600);
